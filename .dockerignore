@@ -13,6 +13,7 @@ dist-lib
 dist-worker
 eslint-plugins
 node_modules
+pipelines
 test
 
 # files

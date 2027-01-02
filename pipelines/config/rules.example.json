@@ -1,0 +1,27 @@
+{
+  "defaults": {
+    "model": "auto/kimi-k3.2-flash",
+    "minScore": 5,
+    "concurrency": 3,
+    "requestTimeoutMs": 15000,
+    "maxRetries": 1,
+    "syncBudgetMs": 8000,
+    "maxTokens": 2048,
+    "reasoningEffort": "low"
+  },
+  "presets": {
+    "default": [
+      {
+        "type": "aiFilterScore",
+        "minScore": 5,
+        "showScoreBadge": true,
+        "prompt": "You are a curator for a senior software engineer interested in AI models, AI coding tools, engineering craftsmanship, and product/startup insights. Score this post from 1 to 10 for how worthwhile it is to read (9-10: deep insight or major release; 7-8: clear practical takeaway or interesting real-world experience; 5-6: mildly interesting perspective; 1-4: content-free chatter, pure promotion, or spam). Give substantive technical or engineering-practice posts fair scores (6-8). Return ONLY JSON: {\"score\": <number 1-10>, \"reason\": \"<one short sentence in Chinese>\"}"
+      },
+      {
+        "type": "aiTranslate",
+        "keepOriginalTitle": false,
+        "includeOriginalTitleInDescription": true
+      }
+    ]
+  }
+}

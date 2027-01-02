@@ -14,6 +14,7 @@ import header from '@/middleware/header';
 import honeybadger from '@/middleware/honeybadger';
 import mLogger from '@/middleware/logger';
 import parameter from '@/middleware/parameter';
+import pipelineHook from '@/middleware/pipeline-hook';
 import sentry from '@/middleware/sentry';
 import template from '@/middleware/template';
 import trace from '@/middleware/trace';
@@ -45,6 +46,7 @@ app.use(debug);
 app.use(template);
 app.use(header);
 app.use(antiHotlink);
+app.use(pipelineHook);
 app.use(parameter);
 app.use(cache);
 
