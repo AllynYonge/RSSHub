@@ -3,7 +3,10 @@ services:
         # two ways to enable Playwright:
         # * comment out marked lines, then use this image instead: diygod/rsshub:chromium-bundled
         # * (consumes more disk space and memory) leave everything unchanged
-        image: diygod/rsshub # or ghcr.io/diygod/rsshub
+        build:
+            context: .
+            dockerfile: Dockerfile
+        image: rsshub-local:latest
         restart: always
         ports:
             - '1200:1200'
@@ -12,6 +15,7 @@ services:
             CACHE_TYPE: redis
             REDIS_URL: 'redis://redis:6379/'
             PLAYWRIGHT_CDP_ENDPOINT: 'ws://browserless:3000?token=${BROWSERLESS_TOKEN:-rsshub}' # marked
+            TWITTER_AUTH_TOKEN: '${TWITTER_AUTH_TOKEN}'
         healthcheck:
             test: ['CMD', 'curl', '-f', 'http://localhost:1200/healthz']
             interval: 30s

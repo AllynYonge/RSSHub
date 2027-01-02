@@ -117,3 +117,18 @@
 49. **Parentheses in Arrow Functions**: Always use parentheses around arrow function parameters, even for single parameters.
 
 50. **No Tests for Routes**: Do not write test files for routes under `lib/routes/`. Route tests only encode the author's assumptions about the target site and go stale when it changes. Routes are verified through automatic route testing on pull requests, which runs the route examples against the live site.
+<!-- truss:start -->
+# Truss
+
+本项目遵循 Truss 开发流程。收到开发需求时，按以下步骤推进，已有可靠依据的环节直接复用。
+
+1. **明确目标**。确定用户要解决的问题、交付范围和验收条件，澄清影响实现方向的关键疑问。
+2. **核实上下文**。用 `truss context` 定位项目约束和经验，对照原文、实际实现和调用方确认影响范围。
+3. **组织开发**。读取 `truss` 主技能，按目标和现状选择专业能力，判断是否需要跟踪变更，按依赖顺序准备必要的产物。
+4. **实施与验收**。按确认的需求和设计实施，验证实际行为，用 `truss check` 核对项目验收要求。
+5. **交付与维护**。核对结果和验证证据，说明未解决事项。按主技能指引维护项目知识和技能，在授权范围内发布变更。
+
+- 用户指定已有变更，或对话已明确任务归属时，先按 `truss` 主技能的「接续」指引核对目标和进度。
+- 一次性局部小修，目标明确且可独立验证时，直接修改并验证。发现影响扩大时转入上述开发流程。
+- 用户只要求单项结果时，按需选用匹配的专业技能，交付指定结果后停止。
+<!-- truss:end -->

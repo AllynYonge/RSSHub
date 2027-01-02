@@ -49,6 +49,8 @@ RUN \
 
 FROM node:26-trixie-slim AS docker-minifier
 # The stage is used to further reduce the image size by removing unused files.
+# Local: force oxc-parser WASI binding because this host CPU lacks AVX.
+ENV NAPI_RS_FORCE_WASI=true
 
 WORKDIR /minifier
 COPY --from=dep-version-parser /ver/* /minifier/
@@ -116,6 +118,9 @@ RUN \
 # ---------------------------------------------------------------------------------------------------------------------
 
 FROM node:26-trixie-slim AS app
+
+# Local: force oxc-parser WASI binding because this host CPU lacks AVX.
+ENV NAPI_RS_FORCE_WASI=true
 
 LABEL org.opencontainers.image.authors="https://github.com/DIYgod/RSSHub"
 
